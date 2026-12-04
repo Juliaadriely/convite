@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8e9f4" />
+  <title>Um convite especial para a professora Débora 💗</title>
+  <style>
+    :root {
+      --pink: #ef8fbd;
+      --pink-dark: #bd548c;
+      --lavender: #b7a0e8;
+      --purple: #70518f;
+      --ink: #51435d;
+      --cream: #fffafd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: ui-rounded, "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, #fff 0 5%, transparent 26%),
+        radial-gradient(circle at 88% 78%, #f4dff5 0 4%, transparent 25%),
+        linear-gradient(135deg, #fff1f7 0%, #f3edff 52%, #fff7fb 100%);
+      overflow-x: hidden;
+    }
+    .floaties { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .floaty { position: absolute; bottom: -50px; opacity: .55; animation: floatUp linear infinite; }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(35deg); opacity: 0; } }
+    .wrap { position: relative; z-index: 1; width: min(900px, calc(100% - 30px)); margin: 0 auto; padding: 34px 0 48px; }
+    .topline { text-align: center; color: var(--pink-dark); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; }
+    .hero { text-align: center; padding: 34px 20px 24px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid #f1c8df; border-radius: 999px; background: #ffffffa8; font-size: .86rem; color: #9e5b88; }
+    h1 { margin: 20px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.7rem, 8vw, 5.3rem); line-height: .98; font-weight: 600; color: #805a9e; }
+    h1 span { display: block; color: #d66eaa; font-style: italic; }
+    .subtitle { max-width: 590px; margin: 18px auto 0; font-size: clamp(1rem, 2.7vw, 1.2rem); line-height: 1.7; color: #75667e; }
+    .sparkle { display: block; margin: 22px auto 0; font-size: 2rem; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.14) rotate(7deg); } }
+    .letter { position: relative; max-width: 720px; margin: 14px auto 0; padding: clamp(25px, 6vw, 48px); border: 1px solid #f3d7e8; border-radius: 28px; background: #ffffffd9; box-shadow: 0 18px 55px #9b70a51a; }
+    .letter::before, .letter::after { content: "✿"; position: absolute; color: #e9a4ca; font-size: 1.7rem; }
+    .letter::before { top: 15px; left: 19px; }
+    .letter::after { right: 19px; bottom: 12px; }
+    .letter h2 { margin: 0 0 18px; text-align: center; color: #a45d91; font-family: Georgia, serif; font-size: 1.8rem; font-weight: 500; }
+    .letter p { margin: 0 0 15px; font-size: 1.04rem; line-height: 1.85; }
+    .letter p:last-child { margin-bottom: 0; }
+    .highlight { color: #bd548c; font-weight: 800; }
+    .memory { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 720px; margin: 20px auto 0; }
+    .memory-card { padding: 18px 13px; text-align: center; border: 1px solid #eadcf4; border-radius: 20px; background: #ffffffa8; }
+    .memory-card .icon { display: block; margin-bottom: 8px; font-size: 1.65rem; }
+    .memory-card strong { display: block; margin-bottom: 5px; color: #8b659e; font-size: .96rem; }
+    .memory-card small { color: #81748a; line-height: 1.45; }
+    .question { max-width: 720px; margin: 26px auto 0; padding: 32px 20px; text-align: center; border-radius: 26px; background: linear-gradient(135deg, #f8ddec, #e9e0fb); border: 1px solid #efd2e8; }
+    .question .little { color: #9b6799; font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .question h2 { margin: 12px 0 22px; color: #76518f; font-family: Georgia, serif; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 600; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    button { border: 0; border-radius: 999px; padding: 14px 25px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+    button:hover { transform: translateY(-3px); }
+    button:focus-visible { outline: 3px solid #76518f; outline-offset: 4px; }
+    .yes { color: white; background: linear-gradient(135deg, #df79b0, #a77bd8); box-shadow: 0 8px 20px #c47ab44a; }
+    .think { color: #875f96; background: #fff; border: 1px solid #e4cce9; }
+    .answer { display: none; max-width: 720px; margin: 20px auto 0; padding: 27px; text-align: center; border-radius: 24px; background: #fff; border: 1px solid #f0d4e8; box-shadow: 0 12px 35px #9b70a51a; }
+    .answer.show { display: block; animation: appear .5s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .answer h3 { margin: 0 0 9px; color: #bd548c; font-family: Georgia, serif; font-size: 1.8rem; }
+    .answer p { margin: 0; line-height: 1.7; }
+    footer { padding: 30px 12px 0; text-align: center; color: #8c7c93; font-size: .9rem; line-height: 1.7; }
+    footer strong { color: #a45d91; }
+    .confetti { position: fixed; top: -15px; z-index: 10; pointer-events: none; animation: fall 3.3s linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .15; } }
+    @media (max-width: 600px) {
+      .wrap { padding-top: 25px; }
+      .hero { padding: 28px 8px 18px; }
+      .memory { grid-template-columns: 1fr; }
+      .memory-card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 17px; }
+      .memory-card .icon { margin: 0; }
+      .memory-card strong { margin-bottom: 2px; }
+      .letter { border-radius: 22px; }
+      .letter p { font-size: .98rem; }
+      button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="topline">Um convite feito com carinho</div>
+    <header class="hero">
+      <div class="eyebrow">💌 Uma surpresa da 3ª série</div>
+      <h1>Professora <span>Débora!</span></h1>
+      <p class="subtitle">Tem perguntas que merecem um momento especial… e essa é uma delas. Preparamos este cantinho com muito carinho para você. 💗</p>
+      <span class="sparkle" aria-hidden="true">✨ 🌷 ✨</span>
+    </header>
+
+    <section class="letter" aria-labelledby="letter-title">
+      <h2 id="letter-title">Querida professora Débora,</h2>
+      <p>Chegar até aqui foi uma jornada cheia de aprendizados, desafios, descobertas e momentos que vamos guardar com carinho. E, durante essa caminhada, tivemos a alegria de contar com pessoas que fizeram a diferença.</p>
+      <p>Você é uma dessas pessoas! Obrigada por cada ensinamento, pela dedicação, pela paciência e por todos os momentos em que nos incentivou a seguir em frente.</p>
+      <p>Mais do que ensinar conteúdos, você fez parte da nossa história e deixou sua marca nessa etapa tão importante das nossas vidas. Por isso, quando pensamos em alguém especial para representar essa trajetória, pensamos em você.</p>
+      <p>Hoje, queremos transformar todo esse carinho em um convite muito especial… 💕</p>
+    </section>
+
+    <section class="memory" aria-label="O que queremos levar dessa caminhada">
+      <div class="memory-card"><span class="icon">📚</span><div><strong>Aprendizados</strong><small>Conhecimentos que levaremos para a vida.</small></div></div>
+      <div class="memory-card"><span class="icon">🌻</span><div><strong>Incentivo</strong><small>Palavras que nos ajudaram a crescer.</small></div></div>
+      <div class="memory-card"><span class="icon">💞</span><div><strong>Carinho</strong><small>Uma professora que fará parte da nossa história.</small></div></div>
+    </section>
+
+    <section class="question" aria-labelledby="question-title">
+      <div class="little">Chegou a hora da pergunta…</div>
+      <h2 id="question-title">Professora Débora, aceita ser a nossa paraninfa? 🥹💗</h2>
+      <div class="buttons">
+        <button class="yes" id="yesBtn">SIM! 💖</button>
+        <button class="think" id="thinkBtn">Quero ver a surpresa ✨</button>
+      </div>
+    </section>
+
+    <section class="answer" id="yesAnswer" aria-live="polite">
+      <h3>AAAAH, QUE FELICIDADE! 🎉💗</h3>
+      <p>Agora está oficialmente registrado: queremos você com a gente nesse momento tão especial! Obrigada por aceitar fazer parte da nossa história. Será uma honra ter você como nossa paraninfa! 🌷</p>
+      <p style="margin-top:14px"><strong>Com muito carinho, 3ª série do Ensino Médio.</strong></p>
+    </section>
+    <section class="answer" id="thinkAnswer" aria-live="polite">
+      <h3>Temos mais uma coisa para dizer… 💌</h3>
+      <p>Independentemente da resposta, queremos que saiba o quanto você é especial para a nossa turma. Esse convite é uma forma de agradecer por tudo o que fez parte da nossa caminhada. 💗</p>
+    </section>
+
+    <footer>
+      Feito com carinho, lembranças e um pouquinho de ansiedade… <br />
+      <strong>3ª série do Ensino Médio</strong> · Uma turma, muitas histórias e uma professora especial. 🌸
+    </footer>
+  </main>
+  <script>
+    // Pequenos corações e flores flutuando ao fundo.
+    const floaties = document.getElementById('floaties');
+    const symbols = ['♡', '✿', '✧', '💕', '🌸'];
+    for (let i = 0; i < 19; i++) {
+      const item = document.createElement('span');
+      item.className = 'floaty';
+      item.textContent = symbols[i % symbols.length];
+      item.style.left = `${Math.random() * 100}%`;
+      item.style.fontSize = `${14 + Math.random() * 20}px`;
+      item.style.animationDuration = `${12 + Math.random() * 16}s`;
+      item.style.animationDelay = `${Math.random() * -24}s`;
+      floaties.appendChild(item);
+    }
+
+    const yesAnswer = document.getElementById('yesAnswer');
+    const thinkAnswer = document.getElementById('thinkAnswer');
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      yesAnswer.classList.add('show');
+      thinkAnswer.classList.remove('show');
+      yesAnswer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      celebrate();
+    });
+    document.getElementById('thinkBtn').addEventListener('click', () => {
+      thinkAnswer.classList.add('show');
+      yesAnswer.classList.remove('show');
+      thinkAnswer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    function celebrate() {
+      const pieces = ['💗', '🌸', '✨', '💖', '🎉', '💕'];
+      for (let i = 0; i < 55; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.fontSize = `${15 + Math.random() * 17}px`;
+        piece.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4600);
+      }
+    }
+  </script>
+</body>
+</html>
